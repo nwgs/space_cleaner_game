@@ -1,0 +1,26 @@
+package io.github.space_cleaner_game.GUI;
+
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+public class Image_View extends View {
+
+    Texture texture;
+
+    public Image_View(float x, float y, String imagePath){
+        super(x, y);
+        texture = new Texture(imagePath);
+        this.width = texture.getWidth();
+        this.height = texture.getHeight();
+    }
+
+@Override
+public void draw(SpriteBatch batch){
+        batch.draw(texture, x, y, width, height);
+}
+
+@Override
+    public void dispose(){
+        texture.dispose();
+}
+}
